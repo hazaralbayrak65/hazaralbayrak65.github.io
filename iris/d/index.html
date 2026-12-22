@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- ADR-027: sayfa hiçbir ağ isteği atmaz; davetin sırrı (#'den sonrası) yalnızca iris:// bağlantısına
+     kopyalanır. CSP her türlü dış kaynağı ve bağlantıyı kapatır. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>İris daveti</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f7f5; --fg: #1c1c1a; --muted: #5d5d58; --accent: #2f5d50; --on-accent: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ececea; --muted: #b0b0aa; --accent: #8cc7b4; --on-accent: #10231d; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1.05rem/1.5 system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 3rem 1rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  p { color: var(--muted); }
+  a.button { display: inline-block; margin-top: 1rem; padding: 0.9rem 1.4rem; border-radius: 0.75rem; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>İris daveti</h1>
+  <p id="info">Bu bağlantı bir arkadaşlık daveti. Telefonunda İris yüklüyse aşağıdaki düğmeye dokun.</p>
+  <a class="button" id="open" href="iris://d#">İris'te aç</a>
+  <p>Düğme çalışmazsa bağlantının tamamını kopyalayıp İris'te "Davet linkiyle katıl" ekranına yapıştır.</p>
+</main>
+<script>
+  (function () {
+    var hash = window.location.hash.slice(1);
+    var link = document.getElementById("open");
+    if (!/^[A-Za-z0-9_-]{20,2048}={0,2}$/.test(hash)) {
+      document.getElementById("info").textContent = "Bu davet bağlantısı eksik görünüyor. Arkadaşından yeni bir bağlantı iste.";
+      link.style.display = "none";
+      return;
+    }
+    link.setAttribute("href", "iris://d#" + hash);
+  })();
+</script>
+</body>
+</html>
