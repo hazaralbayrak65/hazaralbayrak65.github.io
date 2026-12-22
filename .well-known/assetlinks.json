@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.iris.app",
+      "sha256_cert_fingerprints": ["RELEASE_SHA256_PARMAK_IZI"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.iris.app.test",
+      "sha256_cert_fingerprints": ["DEBUG_SHA256_PARMAK_IZI"]
+    }
+  }
+]
